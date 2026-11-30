@@ -1,40 +1,43 @@
 # C++ Laboratory Works
 
-C++ assignments for **Fundamentals of Algorithmization and Programming** (*Основы алгоритмизации и программирования*).
+Laboratory assignments for **Fundamentals of Algorithmization and Programming** at Belarusian National Technical University (BNTU).
 
-Laboratory works **1–2** were completed as handwritten flowcharts and have no C++ source files in this repository.
+## Laboratory Works
 
-## Files
-
-| File | Laboratory work | Contents |
+| No. | Topic | Source |
 | --- | --- | --- |
-| `3rdLab.cpp` | 3 — Linear programs | Mathematical expression and a trip cost calculator. |
-| `4thLab.cpp` | 4 — Operators | Extends the trip cost calculator using C++23, `sizeof`, `++`, `--`, `?:`, compound assignments, and `std::print` / `std::println`. |
-| `5thLab.cpp` | 5 — Conditional statements | Bank deposit, bank account, animal shelter, and a piecewise function. |
-| `6thLab.cpp` | 6 — Loops | `do...while`, Fibonacci numbers, filtered sums, and function tables using `while` and `for`. |
-| `7thLab.cpp` | 7 — One-dimensional arrays | Count and sum elements smaller than a given value. |
-| `8thLab.cpp` | 8 — Two-dimensional arrays | Sum the main diagonal and transpose a 4×4 matrix. |
+| 1–2 | Algorithms and flowcharts | Handwritten |
+| 3 | Linear programs | [3rdLab.cpp](3rdLab.cpp) |
+| 4 | Operators and expressions | [4thLab.cpp](4thLab.cpp) |
+| 5 | Conditional statements | [5thLab.cpp](5thLab.cpp) |
+| 6 | Loops | [6thLab.cpp](6thLab.cpp) |
+| 7 | One-dimensional arrays | [7thLab.cpp](7thLab.cpp) |
+| 8 | Two-dimensional arrays | [8thLab.cpp](8thLab.cpp) |
+| 9–10 | Pointers and references | [9th10thLab.cpp](9th10thLab.cpp) |
+| 11 | Dynamic memory allocation | [11thLab.cpp](11thLab.cpp) |
 
-The source files are stored directly in the repository root.
+## Requirements
 
-## Build and run
+- C++23
+- A compatible compiler and standard library
+- Support for `<print>` (Laboratory 4)
 
-Requires a C++ compiler. Laboratory 4 needs C++23 with `<print>` support. The other source files use C++17.
+## Build and Run
 
-Run from the repository root:
+Each source file is a standalone program.
+
+Compile and run the required laboratory work using GCC:
 
 ```bash
-g++ -std=c++17 3rdLab.cpp -o main && ./main
-g++ -std=c++23 4thLab.cpp -o main && ./main
-g++ -std=c++17 5thLab.cpp -o main && ./main
-g++ -std=c++17 6thLab.cpp -o main && ./main
-g++ -std=c++17 7thLab.cpp -o main && ./main
-g++ -std=c++17 8thLab.cpp -o main && ./main
+g++ -std=c++23 11thLab.cpp -o main
+./main
 ```
 
-Each command compiles and runs one laboratory work. The next command overwrites `main`.
+Replace the source filename to build another laboratory work.
 
 ## Notes
 
-- Arrays in laboratory works 7–8 are initialized directly in the code, as required by the guide.
-- The currency choice in laboratory 4 changes only the displayed currency label; it does not convert exchange rates.
+- Laboratory works 1–2 were completed as handwritten flowcharts.
+- Laboratory 11 includes variants 12 and 14.
+- Manual memory management is used where required by the assignments.
+- Laboratory 9–10 includes a pointer arithmetic example from the assignment that exhibits undefined behavior.

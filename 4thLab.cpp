@@ -6,7 +6,7 @@
 // Function 1: print the sizes of the basic types used in this program.
 // sizeof returns the size in bytes.
 void printTypeSizes() {
-    std::println("=== Sizes of basic data types ===");
+    std::println("Sizes of basic data types");
     std::println("sizeof(int)    = {} byte(s)", sizeof(int));
     std::println("sizeof(double) = {} byte(s)", sizeof(double));
     std::println("sizeof(bool)   = {} byte(s)", sizeof(bool));
@@ -28,7 +28,7 @@ void calculateTripCost() {
     // -- decreases the number of input values still expected.
     int valuesRemaining = 5;
 
-    std::println("=== Trip cost calculator ===");
+    std::println("Trip cost calculator");
 
     std::print("Enter trip distance (km): ");
     if (!(std::cin >> distanceKm) || distanceKm < 0.0) {
@@ -98,7 +98,7 @@ void calculateTripCost() {
     }
 
     std::println("");
-    std::println("=== Calculation result ===");
+    std::println("Calculation result");
     std::println("Distance: {:.2f} km", distanceKm);
     std::println("Fuel needed: {:.2f} litres", fuelNeeded);
     std::println("Fuel cost: {:.2f} {}", fuelCost, currencySymbol);
@@ -110,8 +110,9 @@ void calculateTripCost() {
 }
 
 int main() {
-    // Lab 4 requires displaying type sizes first and then running the Lab 3 Task 2 program.
+
     printTypeSizes();
     calculateTripCost();
     return 0;
+    
 }

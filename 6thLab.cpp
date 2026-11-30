@@ -1,167 +1,122 @@
-#include <algorithm>
+#include <boost/multiprecision/cpp_int.hpp>
 #include <cmath>
 #include <iomanip>
 #include <iostream>
-#include <string>
 
 void task1() {
-    int number{};
+    int number = 0;
     int sum = 0;
     int count = 0;
 
-    std::cout << "\nTask 1: Sum and count positive integers\n"
-              << "Enter positive integers (0 to finish):\n";
-
-    // do...while reads at least one number.
+    std::cout << "Enter positive integers (0 to finish):\n";
     do {
-        if (!(std::cin >> number)) {
-            std::cout << "Invalid input.\n";
-            return;
-        }
-        if (number < 0) {
-            std::cout << "Enter a positive integer or 0.\n";
-            continue;
-        }
-        if (number != 0) {
+        if (!(std::cin >> number)) return;
+        if (number > 0) {
             sum += number;
             ++count;
         }
     } while (number != 0);
 
-    std::cout << "Sum: " << sum << '\n'
-              << "Count: " << count << '\n';
-}
-
-// Add two non-negative integers represented as decimal strings.
-// This allows exact Fibonacci numbers up to F(10000) without integer overflow.
-std::string addNumbers(const std::string& a, const std::string& b) {
-    std::string result;
-    int carry = 0;
-    const std::size_t length = std::max(a.size(), b.size());
-
-    for (std::size_t i = 0; i < length || carry != 0; ++i) {
-        int digit = carry;
-        if (i < a.size()) digit += a[a.size() - 1 - i] - '0';
-        if (i < b.size()) digit += b[b.size() - 1 - i] - '0';
-        result += static_cast<char>('0' + digit % 10);
-        carry = digit / 10;
-    }
-
-    std::reverse(result.begin(), result.end());
-    return result;
+    std::cout << "Sum: " << sum << "\nCount: " << count << '\n';
 }
 
 void task2() {
-    int n{};
-    std::cout << "\nTask 2: Fibonacci number\nEnter n (0-10000): ";
+    int n = 0;
+    std::cout << "Enter n (0-10000): ";
     if (!(std::cin >> n) || n < 0 || n > 10000) {
-        std::cout << "Enter an integer from 0 to 10000.\n";
+        std::cout << "Invalid n.\n";
         return;
     }
 
-    std::string previous = "0";
-    std::string current = "1";
+    boost::multiprecision::cpp_int a = 0;
+    boost::multiprecision::cpp_int b = 1;
+
     for (int i = 0; i < n; ++i) {
-        const std::string next = addNumbers(previous, current);
-        previous = current;
-        current = next;
+        boost::multiprecision::cpp_int next = a + b;
+        a = b;
+        b = next;
     }
-    std::cout << "F(" << n << ") = " << previous << '\n';
+
+    std::cout << "F(" << n << ") = " << a << '\n';
 }
 
 void task3() {
-    int number{};
-    int totalCount = 0;
-    int nonPositiveSum = 0;
+    int number = 0;
+    int count = 0;
+    int sum = 0;
 
-    std::cout << "\nTask 3: Sum non-positive numbers\n"
-              << "Enter integers (the first negative number stops input):\n";
+    std::cout << "Enter integers (negative number to finish):\n";
     while (true) {
-        if (!(std::cin >> number)) {
-            std::cout << "Invalid input.\n";
-            return;
-        }
-        ++totalCount;
-        if (number <= 0) nonPositiveSum += number;
+        if (!(std::cin >> number)) return;
+        ++count;
+        if (number <= 0) sum += number;
         if (number < 0) break;
     }
 
-    std::cout << "Sum of non-positive numbers: " << nonPositiveSum << '\n'
-              << "Total numbers entered: " << totalCount << '\n';
+    std::cout << "Sum of non-positive numbers: " << sum
+              << "\nCount: " << count << '\n';
 }
 
 void task4() {
-    int number{};
-    int oddPositiveSum = 0;
-    std::cout << "\nTask 4: Sum of positive odd numbers\nEnter five integers:\n";
+    int sum = 0;
+    std::cout << "Enter 5 integers:\n";
+
     for (int i = 0; i < 5; ++i) {
-        if (!(std::cin >> number)) {
-            std::cout << "Invalid input.\n";
-            return;
-        }
-        if (number <= 0) continue;
-        if (number % 2 == 0) continue;
-        oddPositiveSum += number;
+        int number = 0;
+        if (!(std::cin >> number)) return;
+        if (number <= 0 || number % 2 == 0) continue;
+        sum += number;
     }
-    std::cout << "Sum of positive odd numbers: " << oddPositiveSum << '\n';
+
+    std::cout << "Sum of positive odd numbers: " << sum << '\n';
 }
 
-// Task 5. Assuming variant 28 cycles through 25 variants: 28 -> 3.
-// Variant 3: F(k) = m^2 + k^3 if k < 3, otherwise sin(k) + m.
-double calculateF(double k) {
-    constexpr double m = 4.0;
-    if (k < 3.0) return m * m + k * k * k;
-    return std::sin(k) + m;
+// Task 5: variant 14.
+// F(i) = i + y if i < 1.5, otherwise i + x^2.
+double calculateF(double i) {
+    const double x = 2.92;
+    const double y = 6.96e-2;
+    if (i < 1.5) return i + y;
+    return i + x * x;
 }
 
-void printTableHeader() {
-    // Replace this placeholder with your real surname before submitting.
-    std::cout << "Surname: Russu\n";
-    std::cout << std::setw(10) << "k" << std::setw(14) << "F(k)" << '\n';
-}
+void task5() {
+    std::cout << "Russu\n";
+    std::cout << std::fixed << std::setprecision(2);
 
-void task5While() {
-    printTableHeader();
-    double k = 1.0;
-    while (k <= 5.0 + 1e-9) {
-        std::cout << std::fixed << std::setprecision(2)
-                  << std::setw(10) << k << std::setw(14) << calculateF(k) << '\n';
-        k += 0.5;
+    std::cout << "\nwhile: i from 1 to 2, step 0.2\n";
+    int step = 0;
+    while (step <= 5) {
+        double i = 1.0 + step * 0.2;
+        std::cout << "i = " << i << ", F = " << calculateF(i) << '\n';
+        ++step;
     }
-}
 
-void task5For() {
-    printTableHeader();
-    const double values[] = {1.6, 3.0, 3.8, 4.5};
-    for (double k : values) {
-        std::cout << std::fixed << std::setprecision(2)
-                  << std::setw(10) << k << std::setw(14) << calculateF(k) << '\n';
+    std::cout << "\nfor: i = 1.2, 1.5, 1.9\n";
+    const double values[] = {1.2, 1.5, 1.9};
+    for (double i : values) {
+        std::cout << "i = " << i << ", F = " << calculateF(i) << '\n';
     }
 }
 
 int main() {
-    int choice{};
-    std::cout << "Laboratory Work No. 6: Loops\n"
-              << "1 - Sum and count positive integers (do...while)\n"
-              << "2 - Fibonacci number\n"
-              << "3 - Sum non-positive numbers until negative\n"
-              << "4 - Sum of positive odd numbers\n"
-              << "5 - Function table (while, variant 3)\n"
-              << "6 - Function table (for, variant 3)\n"
-              << "Choose a task (1-6): ";
-    if (!(std::cin >> choice)) {
-        std::cout << "Invalid input.\n";
-        return 1;
-    }
+    std::cout << "Lab 6: Loops\n"
+              << "1 - Sum and count (do...while)\n"
+              << "2 - Fibonacci (for)\n"
+              << "3 - Sum until negative (while, break)\n"
+              << "4 - Sum positive odd numbers (for, continue)\n"
+              << "5 - Function table (while and for)\n"
+              << "Choose task: ";
+
+    int choice = 0;
+    if (!(std::cin >> choice)) return 1;
 
     switch (choice) {
         case 1: task1(); break;
         case 2: task2(); break;
         case 3: task3(); break;
         case 4: task4(); break;
-        case 5: task5While(); break;
-        case 6: task5For(); break;
-        default: std::cout << "Unknown task.\n"; return 1;
+        case 5: task5(); break;
+        default: std::cout << "Unknown task.\n";
     }
-    return 0;
 }
